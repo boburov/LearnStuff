@@ -29,6 +29,10 @@ const SiteHeader = () => {
               {s.title}
             </NavLink>
           ))}
+          <NavLink to="/video" className={({ isActive }) => linkClass(isActive)}>
+            <PixelSprite name="film" size={16} />
+            Video
+          </NavLink>
         </nav>
 
         <button
@@ -62,6 +66,10 @@ const SiteHeader = () => {
               {s.title}
             </NavLink>
           ))}
+          <NavLink to="/video" onClick={() => setOpen(false)} className={({ isActive }) => cn(linkClass(isActive), "py-2.5")}>
+            <PixelSprite name="film" size={20} />
+            Video
+          </NavLink>
         </nav>
       )}
     </header>

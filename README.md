@@ -66,3 +66,15 @@ Pixelify Sans carries every piece of interface text and ships with the bundle
 (`@fontsource-variable`), so it renders the same on a slow school network as it
 does offline. Inter stays for the labels painted into 3D textures.
 Production hosting should send client routes to `index.html` for SPA navigation.
+
+## Video bo'limi (`/video`)
+
+Lahza muharriri: o'qituvchi mavzuni yozadi, Claude 2D sahnalarni chizadi, diktor o'qiydi, tayyor mp4 havolasi o'quvchilarga yuboriladi.
+
+- `client/src/modules/lahza/app` muharrir, `movie` chizish (brauzer ham, server ham shundan foydalanadi).
+- `server/src/lahza` API: `claude.js` (Claude API sikli), `render.js` (Remotion eksport), `ovoz.js` (bepul lokal diktor, Apache-2.0), `validate.js` (Claude natijasini tekshirish).
+- Sozlash: `server/.env.example` dan `server/.env`. Majburiylari `ANTHROPIC_API_KEY` va `LAHZA_CODES`.
+- Serverga kerak: `ffmpeg`, Chromium (`LAHZA_CHROME`), `client/src/modules/lahza/movie` papkasi API konteynerida, `server/data` uchun doimiy volume, nginx'da `/api` uchun `client_max_body_size 100m`.
+- `npm test -w server` testlar.
+
+Remotion 3 kishigacha bo'lgan jamoaga bepul, kattaroq kompaniyaga litsenziya kerak: https://remotion.dev/license

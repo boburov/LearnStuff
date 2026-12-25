@@ -248,6 +248,24 @@ export const SPRITES = {
       "..kkkkkkkk..",
     ],
   },
+  film: {
+    colors: { k: INK, w: "#f5f3ff", v: "#7c3aed", y: "#facc15" },
+    rows: [
+      ".........kkk",
+      "...kkkkkkwwk",
+      "kkkwwkkwwkkk",
+      "kwkkwwkkkk..",
+      "kkkkkkkkkkkk",
+      "kwwkkwwkkwwk",
+      "kkkkkkkkkkkk",
+      "kvvvyvvvvvvk",
+      "kvvvyyyvvvvk",
+      "kvvvyyyyyvvk",
+      "kvvvyyyvvvvk",
+      "kvvvyvvvvvvk",
+      "kkkkkkkkkkkk",
+    ],
+  },
   cursor: {
     colors: { k: INK, w: "#ffffff" },
     rows: [

@@ -6,9 +6,19 @@
   "scripts": {
     "dev": "node --env-file-if-exists=.env --watch src/index.js",
     "start": "node --env-file-if-exists=.env src/index.js",
-    "lint": "node --check src/index.js"
+    "lint": "node --check src/index.js && node --check src/lahza/api.js && node --check src/lahza/claude.js",
+    "test": "node --test"
   },
   "dependencies": {
-    "express": "^5.1.0"
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@fontsource-variable/outfit": "^6.0.0",
+    "@fontsource-variable/plus-jakarta-sans": "^6.0.0",
+    "@remotion/bundler": "4.0.550",
+    "@remotion/renderer": "4.0.550",
+    "express": "^5.1.0",
+    "onnxruntime-node": "^1.31.1",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "remotion": "4.0.550"
   }
 }

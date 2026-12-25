@@ -1,0 +1,86 @@
+[
+ {
+  "id": "pop",
+  "name": "Yumshoq zarb",
+  "src": "/library/pop.wav",
+  "seconds": 0.203,
+  "peak": 1
+ },
+ {
+  "id": "drop",
+  "name": "Kuchli zarb",
+  "src": "/library/drop.wav",
+  "seconds": 0.228,
+  "peak": 1
+ },
+ {
+  "id": "whoosh",
+  "name": "Tez shamol",
+  "src": "/library/whoosh.wav",
+  "seconds": 0.327,
+  "peak": 2
+ },
+ {
+  "id": "sweep",
+  "name": "Yumshoq o'tish",
+  "src": "/library/sweep.wav",
+  "seconds": 0.454,
+  "peak": 10
+ },
+ {
+  "id": "tick",
+  "name": "Chiq",
+  "src": "/library/tick.wav",
+  "seconds": 0.1,
+  "peak": 1
+ },
+ {
+  "id": "click",
+  "name": "Sichqoncha",
+  "src": "/library/click.wav",
+  "seconds": 0.16,
+  "peak": 1
+ },
+ {
+  "id": "shutter",
+  "name": "Tasdiq",
+  "src": "/library/shutter.wav",
+  "seconds": 0.393,
+  "peak": 4
+ },
+ {
+  "id": "logo",
+  "name": "Logo zarbi",
+  "src": "/library/logo.wav",
+  "seconds": 0.476,
+  "peak": 9
+ },
+ {
+  "id": "rise",
+  "name": "Ko'tarilish",
+  "src": "/library/rise.wav",
+  "seconds": 1.532,
+  "peak": 42
+ },
+ {
+  "id": "kick",
+  "name": "Baraban",
+  "src": "/library/kick.wav",
+  "seconds": 0.981,
+  "peak": 1
+ },
+ {
+  "id": "clap",
+  "name": "Qarsak",
+  "src": "/library/clap.wav",
+  "seconds": 0.55,
+  "peak": 1
+ },
+ {
+  "id": "hat",
+  "name": "Xet",
+  "src": "/library/hat.wav",
+  "seconds": 0.888,
+  "peak": 1
+ }
+]
