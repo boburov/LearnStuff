@@ -81,3 +81,12 @@ test('asta so\'nish: klip o\'rtasida to\'liq ko\'rinadi, faqat oxirida yo\'qolad
   const at = (f) => transition({dur: 60, in: {type: 'none', dur: 0}, out: {type: 'fade', dur: 8}}, f, 1080).opacity;
   assert.deepEqual([at(0), at(30), at(56), at(60)], [1, 1, 0.5, 0]);
 });
+
+test('ovoz balandligi to\'g\'ri o\'lchanadi', async () => {
+  const {execFileSync} = await import('node:child_process');
+  const {lufs} = await import('../src/lahza/render.js');
+  const make = (name, src) => { const f = path.join(process.env.LAHZA_DATA, name); execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', src, '-t', '4', f]); return lufs(f); };
+  const loud = await make('a.wav', 'sine=frequency=1000,volume=-6dB'), quiet = await make('b.wav', 'sine=frequency=1000,volume=-26dB');
+  assert.ok(loud > -40 && loud < -10, String(loud)); assert.ok(Math.abs(loud - quiet - 20) < 1, `${loud} ${quiet}`);
+  assert.ok(!(await make('c.wav', 'anullsrc') > -60)); // jim videoga tegilmaydi
+});

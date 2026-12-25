@@ -31,9 +31,10 @@ export const stills = (project, frames) => queue(async () => {
   } finally { await browser.close({silent: true}); await fsp.rm(dir, {recursive: true, force: true}); }
 });
 
-const lufs = (file) => new Promise((ok, no) => {
-  const p = spawn('ffmpeg', ['-hide_banner', '-nostats', '-i', file, '-af', 'ebur128=framelog=quiet', '-f', 'null', '-']); let e = '';
-  p.stderr.on('data', (d) => (e += d)); p.on('error', no); p.on('close', () => ok(Number(e.split('I:').pop().split('LUFS')[0])));
+// ebur128 emas: serverdagi ffmpeg 5.1 undan 0.0 qaytarib, ovozni butunlay o'chirib yuborgan edi.
+export const lufs = (file) => new Promise((ok, no) => {
+  const p = spawn('ffmpeg', ['-hide_banner', '-nostats', '-i', file, '-vn', '-af', 'loudnorm=print_format=json', '-f', 'null', '-']); let e = '';
+  p.stderr.on('data', (d) => (e += d)); p.on('error', no); p.on('close', () => ok(Number(/"input_i"\s*:\s*"([^"]+)"/.exec(e)?.[1])));
 });
 /** Ovozni -14 LUFS ga keltiradi (YouTube me'yori), cho'qqini cheklaydi. Jim videoga tegmaydi. */
 async function master(from, to) {
